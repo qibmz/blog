@@ -1,4 +1,5 @@
 import { sendOAuthErrorRedirect } from '../../utils/auth'
+import { postOAuthRedirectPath } from '../../utils/features'
 
 export default defineOAuthGitHubEventHandler({
   async onSuccess(event, { user }) {
@@ -10,7 +11,7 @@ export default defineOAuthGitHubEventHandler({
         avatar: user.avatar_url as string
       }
     })
-    return sendRedirect(event, '/chat')
+    return sendRedirect(event, postOAuthRedirectPath())
   },
   async onError(event) {
     return sendOAuthErrorRedirect(event, 'github')

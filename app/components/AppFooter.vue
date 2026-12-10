@@ -6,10 +6,15 @@ const siteLinks = [
   { label: 'Demos', to: '/playground' }
 ]
 
-const moreLinks = [
-  { label: 'AI Chat', to: '/chat' },
-  { label: '关于我', to: '/about-us' }
-]
+const chatEnabled = useChatEnabled()
+
+const moreLinks = computed(() => {
+  const links = [{ label: '关于我', to: '/about-us' }]
+  if (chatEnabled.value) {
+    links.unshift({ label: 'AI Chat', to: '/chat' })
+  }
+  return links
+})
 
 const socialLinks = [
   { label: 'GitHub', icon: 'i-simple-icons-github', to: 'https://github.com/qibmz', external: true },

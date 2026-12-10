@@ -5,12 +5,19 @@ definePageMeta({ layout: false })
 
 useSeoMeta({ title: '登录 - AI Chat' })
 
+const config = useRuntimeConfig()
+
+if (config.public.chatEnabled !== true) {
+  await navigateTo('/', { replace: true })
+}
+
 const { loggedIn, ready } = useUserSession()
 const toast = useToast()
 const route = useRoute()
 
 // 等 session 就绪后再检查，避免未初始化时误判
 watchEffect(() => {
+  if (config.public.chatEnabled !== true) return
   if (ready.value && loggedIn.value) {
     navigateTo('/chat', { replace: true })
   }
