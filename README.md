@@ -72,10 +72,10 @@ pnpm preview
 
 ## 🔑 环境变量
 
-在项目根目录创建 `.env`。Chat / 数据库相关功能最少需要「必填」一组；其余有代码默认值，可不配。
+在项目根目录创建 `.env`。默认 **不开启** Chat 与 R2 上传；博客与备忘录无需数据库。若要本地跑 Chat，需设 `NUXT_PUBLIC_CHAT_ENABLED=true` 并补齐下方「Chat / DB」一组。
 
 ```env
-# ── 必填（本地跑 Chat / DB）──────────────────────────────────────────
+# ── Chat / DB（仅 NUXT_PUBLIC_CHAT_ENABLED=true 时需要）──────────────
 # Neon PostgreSQL 连接串（本项目实际只读这个；Vercel 接 Neon 时可能还会注入一堆 POSTGRES_* / NEON_*，可忽略）
 DATABASE_URL=
 # Session 加密密钥（至少 32 位随机字符串）
@@ -89,28 +89,15 @@ NUXT_OAUTH_GOOGLE_CLIENT_SECRET=
 # AI 模型
 DEEPSEEK_API_KEY=
 MIMO_API_KEY=
-# Cloudflare R2（Chat 图片上传；预签名直传）
-R2_ACCOUNT_ID=
-R2_ACCESS_KEY_ID=
-R2_SECRET_ACCESS_KEY=
-R2_BUCKET_NAME=
-# 公开读基址（可不配，默认 https://img.qibmz.com）
+# 功能开关（不设 = 关闭）
+# NUXT_PUBLIC_CHAT_ENABLED=true
+# R2_ENABLED=true
+# Cloudflare R2（仅 Chat 开图片上传且 R2_ENABLED=true 时需要）
+# R2_ACCOUNT_ID=
+# R2_ACCESS_KEY_ID=
+# R2_SECRET_ACCESS_KEY=
+# R2_BUCKET_NAME=
 # R2_PUBLIC_BASE_URL=https://img.qibmz.com
-#
-# R2 bucket CORS（Settings → CORS Policy；浏览器直传 PUT 必需）：
-# [
-#   {
-#     "AllowedOrigins": [
-#       "http://localhost:3000",
-#       "https://blog.qibmz.com",
-#       "https://qibmz-blog-git-develop-qibmzs-projects.vercel.app"
-#     ],
-#     "AllowedMethods": ["GET", "PUT", "HEAD"],
-#     "AllowedHeaders": ["*"],
-#     "ExposeHeaders": ["ETag"],
-#     "MaxAgeSeconds": 86400
-#   }
-# ]
 
 # ── 可选 ──────────────────────────────────────────────────────────────
 # 应用基础路径（默认 /；GitHub Pages 子路径部署时才需要）

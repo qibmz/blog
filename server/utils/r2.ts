@@ -1,4 +1,5 @@
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { assertR2UploadEnabled } from './features'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { createError } from 'h3'
 
@@ -83,6 +84,7 @@ export async function createPresignedUpload(params: {
   contentType: ChatImageMimeType
   contentLength: number
 }): Promise<string> {
+  assertR2UploadEnabled()
   const { bucketName } = getR2Config()
   const command = new PutObjectCommand({
     Bucket: bucketName,

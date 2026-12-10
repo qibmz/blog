@@ -1,29 +1,38 @@
 <script setup lang="ts">
 const route = useRoute()
-const items = computed(() => [{
-  label: '首页',
-  to: '/',
-  active: route.path === '/'
-}, {
-  label: '备忘录',
-  to: '/docs/getting-started',
-  active: route.path.startsWith('/docs')
-}, {
-  label: '博客',
-  to: '/blog'
-}, {
-  label: 'AI Chat',
-  to: '/chat',
-  active: route.path.startsWith('/chat')
-}, {
-  label: 'Demos',
-  to: '/playground',
-  active: route.path.startsWith('/playground')
-}, {
-  label: '关于我',
-  to: '/about-us'
-}
-])
+const chatEnabled = useChatEnabled()
+
+const items = computed(() => {
+  const nav = [{
+    label: '首页',
+    to: '/',
+    active: route.path === '/'
+  }, {
+    label: '备忘录',
+    to: '/docs/getting-started',
+    active: route.path.startsWith('/docs')
+  }, {
+    label: '博客',
+    to: '/blog'
+  }, {
+    label: 'Demos',
+    to: '/playground',
+    active: route.path.startsWith('/playground')
+  }, {
+    label: '关于我',
+    to: '/about-us'
+  }]
+
+  if (chatEnabled.value) {
+    nav.splice(3, 0, {
+      label: 'AI Chat',
+      to: '/chat',
+      active: route.path.startsWith('/chat')
+    })
+  }
+
+  return nav
+})
 </script>
 
 <template>

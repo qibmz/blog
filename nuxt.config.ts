@@ -1,4 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+const chatEnabled = process.env.NUXT_PUBLIC_CHAT_ENABLED === 'true'
+const r2Enabled = process.env.R2_ENABLED === 'true'
+
 export default defineNuxtConfig({
 
   modules: [
@@ -56,12 +59,15 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     databaseUrl: process.env.DATABASE_URL,
+    chatEnabled,
+    r2Enabled,
     r2AccountId: process.env.R2_ACCOUNT_ID || '',
     r2AccessKeyId: process.env.R2_ACCESS_KEY_ID || '',
     r2SecretAccessKey: process.env.R2_SECRET_ACCESS_KEY || '',
     r2BucketName: process.env.R2_BUCKET_NAME || '',
     r2PublicBaseUrl: process.env.R2_PUBLIC_BASE_URL || 'https://img.qibmz.com',
     public: {
+      chatEnabled,
       binanceWs: process.env.NUXT_PUBLIC_BINANCE_WS || 'wss://data-stream.binance.vision',
       binanceApi: process.env.NUXT_PUBLIC_BINANCE_API || 'https://api.binance.com',
       // Giscus：先在仓库开启 Discussions 并安装 Giscus App，再到 https://giscus.app 取 categoryId
@@ -131,7 +137,8 @@ export default defineNuxtConfig({
   sitemap: {
     xsl: false,
     exclude: [
-      '/api/**'
+      '/api/**',
+      '/chat/**'
     ]
   }
 })

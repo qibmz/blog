@@ -22,7 +22,8 @@ function getApi() {
             statusCode: 401
           })
         }
-        await nuxtApp.runWithContext(() => navigateTo('/login'))
+        const chatEnabled = useRuntimeConfig().public.chatEnabled === true
+        await nuxtApp.runWithContext(() => navigateTo(chatEnabled ? '/login' : '/'))
         return
       }
 

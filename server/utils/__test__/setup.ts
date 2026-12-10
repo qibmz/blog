@@ -193,6 +193,8 @@ vi.stubGlobal('messages', mockSchema.messages)
 vi.stubGlobal('$fetch', mock$Fetch)
 
 vi.stubGlobal('useRuntimeConfig', () => ({
+  chatEnabled: true,
+  r2Enabled: true,
   r2AccountId: 'test-account',
   r2AccessKeyId: 'test-key',
   r2SecretAccessKey: 'test-secret',

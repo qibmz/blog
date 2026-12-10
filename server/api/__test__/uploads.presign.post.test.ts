@@ -83,6 +83,33 @@ describe('POST /api/uploads/presign', () => {
     expect(mockCreatePresignedUpload).not.toHaveBeenCalled()
   })
 
+  it('should return 503 when R2 upload is disabled', async () => {
+    vi.stubGlobal('useRuntimeConfig', () => ({
+      chatEnabled: true,
+      r2Enabled: false,
+      public: {}
+    }))
+
+    const { default: handler } = await import('../uploads/presign.post')
+
+    await expect(handler({ context: {}, path: '/api/uploads/presign' } as any)).rejects.toMatchObject({
+      statusCode: 503,
+      statusMessage: '图片上传已关闭'
+    })
+    expect(mockCreatePresignedUpload).not.toHaveBeenCalled()
+
+    vi.stubGlobal('useRuntimeConfig', () => ({
+      chatEnabled: true,
+      r2Enabled: true,
+      r2AccountId: 'test-account',
+      r2AccessKeyId: 'test-key',
+      r2SecretAccessKey: 'test-secret',
+      r2BucketName: 'test-bucket',
+      r2PublicBaseUrl: 'https://img.qibmz.com',
+      public: {}
+    }))
+  })
+
   it('should require authentication', async () => {
     const { createError } = await import('h3')
     vi.stubGlobal('requireUserSession', () => {

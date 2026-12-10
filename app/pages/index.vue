@@ -153,40 +153,49 @@ const stats = computed(() => [
   { label: '技术栈', value: '27', suffix: '项' }
 ])
 
-const exploreLinks = [
-  {
-    label: '备忘录',
-    description: '零散的技术笔记与代码速查',
-    icon: 'i-lucide-notebook-pen',
-    to: '/docs/getting-started',
-    accent: 'text-sky-500 bg-sky-50 ring-sky-200/70 dark:text-sky-300 dark:bg-sky-500/10 dark:ring-sky-400/20',
-    hoverShadow: 'hover:border-sky-300 hover:shadow-[0_0_32px_-8px_rgba(14,165,233,0.35)] dark:hover:border-sky-400/40'
-  },
-  {
-    label: 'AI Chat',
-    description: '和 AI 聊聊技术方案与思路',
-    icon: 'i-lucide-bot',
-    to: '/chat',
-    accent: 'text-violet-500 bg-violet-50 ring-violet-200/70 dark:text-violet-300 dark:bg-violet-500/10 dark:ring-violet-400/20',
-    hoverShadow: 'hover:border-violet-300 hover:shadow-[0_0_32px_-8px_rgba(139,92,246,0.35)] dark:hover:border-violet-400/40'
-  },
-  {
-    label: 'Demos',
-    description: 'K 线图、海报设计器等实验',
-    icon: 'i-lucide-flask-conical',
-    to: '/playground',
-    accent: 'text-amber-500 bg-amber-50 ring-amber-200/70 dark:text-amber-300 dark:bg-amber-500/10 dark:ring-amber-400/20',
-    hoverShadow: 'hover:border-amber-300 hover:shadow-[0_0_32px_-8px_rgba(245,158,11,0.35)] dark:hover:border-amber-400/40'
-  },
-  {
-    label: '关于我',
-    description: '工作经历与技术方向',
-    icon: 'i-lucide-user-round',
-    to: '/about-us',
-    accent: 'text-primary-500 bg-primary-50 ring-primary-200/70 dark:text-primary-300 dark:bg-primary-500/10 dark:ring-primary-400/20',
-    hoverShadow: 'hover:border-primary-300 hover:shadow-[0_0_32px_-8px_rgba(59,130,246,0.35)] dark:hover:border-primary-400/40'
+const chatEnabled = useChatEnabled()
+
+const exploreLinks = computed(() => {
+  const links = [
+    {
+      label: '备忘录',
+      description: '零散的技术笔记与代码速查',
+      icon: 'i-lucide-notebook-pen',
+      to: '/docs/getting-started',
+      accent: 'text-sky-500 bg-sky-50 ring-sky-200/70 dark:text-sky-300 dark:bg-sky-500/10 dark:ring-sky-400/20',
+      hoverShadow: 'hover:border-sky-300 hover:shadow-[0_0_32px_-8px_rgba(14,165,233,0.35)] dark:hover:border-sky-400/40'
+    },
+    {
+      label: 'Demos',
+      description: 'K 线图、海报设计器等实验',
+      icon: 'i-lucide-flask-conical',
+      to: '/playground',
+      accent: 'text-amber-500 bg-amber-50 ring-amber-200/70 dark:text-amber-300 dark:bg-amber-500/10 dark:ring-amber-400/20',
+      hoverShadow: 'hover:border-amber-300 hover:shadow-[0_0_32px_-8px_rgba(245,158,11,0.35)] dark:hover:border-amber-400/40'
+    },
+    {
+      label: '关于我',
+      description: '工作经历与技术方向',
+      icon: 'i-lucide-user-round',
+      to: '/about-us',
+      accent: 'text-primary-500 bg-primary-50 ring-primary-200/70 dark:text-primary-300 dark:bg-primary-500/10 dark:ring-primary-400/20',
+      hoverShadow: 'hover:border-primary-300 hover:shadow-[0_0_32px_-8px_rgba(59,130,246,0.35)] dark:hover:border-primary-400/40'
+    }
+  ]
+
+  if (chatEnabled.value) {
+    links.splice(1, 0, {
+      label: 'AI Chat',
+      description: '和 AI 聊聊技术方案与思路',
+      icon: 'i-lucide-bot',
+      to: '/chat',
+      accent: 'text-violet-500 bg-violet-50 ring-violet-200/70 dark:text-violet-300 dark:bg-violet-500/10 dark:ring-violet-400/20',
+      hoverShadow: 'hover:border-violet-300 hover:shadow-[0_0_32px_-8px_rgba(139,92,246,0.35)] dark:hover:border-violet-400/40'
+    })
   }
-]
+
+  return links
+})
 </script>
 
 <template>

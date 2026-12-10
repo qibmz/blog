@@ -1,5 +1,6 @@
 import { defineEventHandler, readValidatedBody, createError } from 'h3'
 import { z } from 'zod'
+import { assertR2UploadEnabled } from '../../utils/features'
 import {
   createPresignedUpload,
   extensionForMime,
@@ -9,6 +10,7 @@ import {
 } from '../../utils/r2'
 
 export default defineEventHandler(async (event) => {
+  assertR2UploadEnabled()
   const { user } = await requireUserSession(event)
 
   const { contentType, contentLength, filename } = await readValidatedBody(event, z.object({
